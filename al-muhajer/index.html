@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Al Muhajer Restaurant · Menu demo</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#F15A24">
+<link rel="icon" href="icon-192.png">
+<link rel="preload" as="image" href="hero.jpg">
+<style>
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-latin.woff2) format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Lalezar;src:url(fonts/lalezar-arabic.woff2) format("woff2");font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+@font-face{font-family:Readex;src:url(fonts/readex-latin.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0000-00FF,U+2000-206F}
+@font-face{font-family:Readex;src:url(fonts/readex-arabic.woff2) format("woff2");font-weight:160 700;font-display:swap;unicode-range:U+0600-06FF,U+FB50-FDFF,U+FE70-FEFF}
+:root{--orange:#F15A24;--deep:#B8330A;--ink:#1D120D;--soft:#6A574D;--saffron:#FFC53D;--line:#E6E0DC;--tile:#ECEBEC;--paper:#fff;--ok:#1B7A43;--field:#F15A24;--hl:#fff;--on:#1D120D;--who:#FFC53D;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:132px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.5 Readex,Tahoma,sans-serif;overflow-x:hidden}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;padding:0;touch-action:manipulation}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h1,h2,.d{font-family:Lalezar,Readex,sans-serif;font-weight:400;line-height:1;text-wrap:balance}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+::selection{background:var(--saffron)}
+input,textarea{caret-color:var(--deep)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.w{max-width:1160px;margin:0 auto;padding-inline:16px}
+
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:13px;padding:7px 14px}
+
+/* hero: the lid from the logo lifts off the food */
+.hero{background:var(--field);overflow:hidden;position:relative}
+.nav{display:flex;align-items:center;gap:10px;padding-block:14px}
+.nav img{height:58px;width:auto;background:#fff;border-radius:16px;padding:6px 10px}
+.nav .sp{flex:1}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 16px;border-radius:99px;background:rgba(29,18,13,.12);font-weight:600;text-decoration:none;transition:background .2s}
+.pill:hover{background:rgba(29,18,13,.22)}
+.txt{padding-block:14px 22px}
+.hero h1{font-size:clamp(50px,15.2vw,104px);line-height:.88;letter-spacing:-.01em}
+.hero h1 b{font-weight:400;color:var(--hl)}
+.hero .sub{font-size:17px;max-width:34ch;margin-top:12px;font-weight:500}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;background:var(--ink);color:#fff;font-weight:600;font-size:17px;text-decoration:none;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:#3a261c}.btn:active{transform:scale(.97)}
+.btn.lt{background:#fff;color:var(--ink)}.btn.lt:hover{background:#ffe9d9}
+.btn:disabled{background:#cfc7c2;color:#6A574D;cursor:not-allowed}
+.stage{position:relative;width:min(680px,calc(100% - 24px));margin:0 auto;padding-top:26px}
+.dome{aspect-ratio:2/1.06;border-radius:999px 999px 0 0;overflow:hidden;background:#777}
+.dome img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;animation:food 1.6s var(--ease) both}
+.lid{position:absolute;inset:26px 0 0;border-radius:999px 999px 0 0;background:var(--ink);transform-origin:96% 100%;animation:lift 1.5s .45s cubic-bezier(.6,0,.2,1) both;pointer-events:none}
+.lid::before{content:"";position:absolute;left:50%;top:-24px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:var(--ink)}
+.lid::after{content:"";position:absolute;inset:9% 12% auto auto;width:34%;height:52%;border-radius:0 100% 0 0;border:3px solid rgba(255,255,255,.28);border-width:3px 3px 0 0}
+@keyframes lift{0%{transform:none;opacity:1}70%{opacity:1}100%{transform:translateY(-46%) rotate(34deg);opacity:0;visibility:hidden}}
+@keyframes food{from{transform:scale(1.18);filter:blur(5px)}to{transform:none;filter:none}}
+
+/* who is eating */
+.who{background:var(--who);padding-block:26px 28px}
+.who h2{font-size:clamp(32px,8vw,48px)}
+.seg{display:flex;gap:8px;margin:16px 0 18px;flex-wrap:wrap}
+.seg button{min-height:46px;padding:0 18px;border-radius:99px;font-weight:600;background:rgba(29,18,13,.1);transition:background .2s,color .2s}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
+.rail::-webkit-scrollbar{display:none}
+.rail .c{flex:0 0 min(240px,64vw);scroll-snap-align:start;background:#fff;border-radius:22px;padding:8px 8px 14px}
+.rail .c .bd{padding-inline:6px}
+
+/* sticky finder */
+.bar{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line)}
+.find{display:flex;align-items:center;gap:10px;background:#F3F1F0;border-radius:99px;padding:0 16px;min-height:46px;margin-top:10px}
+.find:focus-within{outline:2px solid var(--ink)}
+.find input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px}
+.find input::placeholder{color:var(--soft)}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-block:8px;scroll-behavior:smooth}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border-radius:99px;text-decoration:none;font-weight:500;font-size:15px;color:var(--soft);transition:background .2s,color .2s}
+.chips a.on{background:var(--orange);color:var(--on);font-weight:600}
+
+section.s{padding-top:44px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-bottom:16px}
+.sh h2{font-size:clamp(38px,10vw,60px)}
+.sh .o{color:var(--deep);font-size:clamp(24px,6vw,36px);white-space:nowrap}
+.g{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}
+.c{position:relative;display:flex;flex-direction:column;text-align:start}
+.ph{position:relative;aspect-ratio:8/7;border-radius:18px;overflow:hidden;background:var(--tile);display:block;width:100%}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+@media(hover:hover){.c:hover .ph img{transform:scale(1.05)}}
+.pl{position:absolute;inset-inline-end:8px;bottom:8px;min-width:44px;height:44px;border-radius:99px;background:var(--orange);color:var(--on);display:grid;place-items:center;font-weight:700;box-shadow:0 3px 10px rgba(29,18,13,.28);transition:transform .25s var(--ease),background .2s}
+.pl:hover{background:var(--saffron);color:var(--ink)}.pl:active{transform:scale(.88)}
+.pl.n{background:var(--ink);color:#fff}
+.wrap{position:relative}
+.bd{padding:10px 2px 0;display:block;text-align:start;width:100%}
+.bd h3{font-size:16px;font-weight:600;line-height:1.25;overflow-wrap:break-word}
+.bd .alt{display:block;color:var(--soft);font-size:14px;line-height:1.5}
+.pr{display:block;font-weight:700;margin-top:3px;font-variant-numeric:tabular-nums}
+.big{grid-column:1/-1}
+.big .ph{aspect-ratio:16/11}
+.big .bd h3{font:400 28px/1 Lalezar,sans-serif}
+.big .bd .ds{color:var(--soft);font-size:15px;margin:2px 0}
+.big .pl{min-width:52px;height:52px}
+.lst{display:grid;gap:0 32px}
+.li{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.li .bd{flex:1;padding:0}.li .bd h3{font-size:16px}
+.li .pl{position:static;box-shadow:none}
+.none{padding:50px 0;text-align:center;color:var(--soft)}
+[hidden]{display:none!important}
+
+footer{background:var(--ink);color:#fff;margin-top:64px;padding:44px 0 130px}
+footer h2{font-size:clamp(40px,11vw,68px);color:var(--field)}
+footer p{margin:12px 0 20px;max-width:46ch;color:#EADFD8}
+footer .pill{background:rgba(255,255,255,.12);margin:0 6px 8px 0}
+footer .pill:hover{background:rgba(255,255,255,.22)}
+footer small{display:block;margin-top:22px;color:#CDBDB3}
+
+.cart{position:fixed;z-index:30;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;min-height:60px;border-radius:99px;background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:0 24px 0 10px;font-weight:600;font-size:17px;transform:translateY(150%);visibility:hidden;transition:transform .5s var(--ease),visibility .5s;box-shadow:0 10px 28px rgba(29,18,13,.35)}
+[dir=rtl] .cart{padding:0 10px 0 24px}
+.cart.on{transform:none;visibility:visible}
+.cart i{font-style:normal;background:var(--orange);color:var(--on);min-width:42px;height:42px;border-radius:99px;display:grid;place-items:center;font-weight:700}
+.cart span{flex:1;text-align:start}
+
+dialog{border:0;padding:0;color:inherit;background:#fff;width:100%;max-width:560px;max-height:92dvh;margin:auto auto 0;border-radius:28px 28px 0 0;overflow:hidden}
+dialog[open]{display:flex;flex-direction:column;animation:up .45s var(--ease)}
+dialog::backdrop{background:rgba(29,18,13,.6)}
+@keyframes up{from{transform:translateY(60px);opacity:0}}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:18px 18px 8px 20px}
+.dh h2{font-size:34px}
+.x{width:44px;height:44px;border-radius:50%;background:#F3F1F0;display:grid;place-items:center}
+.db{overflow:auto;padding:0 20px 16px;overscroll-behavior:contain}
+.df{padding:12px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:12px;align-items:center}
+.df .btn{flex:1;padding:0 16px}
+#dish .im{position:relative;background:var(--tile)}
+#dish .im img{width:100%;aspect-ratio:8/6;object-fit:cover}
+#dish .im .x{position:absolute;top:12px;inset-inline-end:12px;background:#fff}
+#dish h2{font-size:38px;margin-top:18px}
+.op{display:grid;gap:8px;margin-top:16px}
+.op button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 16px;border:2px solid var(--line);border-radius:14px;font-weight:500;text-align:start}
+.op button[aria-pressed=true]{border-color:var(--ink);background:#FFF1D0;font-weight:600}
+.st{display:flex;align-items:center;background:#F3F1F0;border-radius:99px;font-variant-numeric:tabular-nums}
+.st button{width:46px;height:50px;display:grid;place-items:center}
+.st b{min-width:22px;text-align:center}
+.r{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.r img,.r .np{width:58px;height:54px;border-radius:12px;object-fit:cover;background:var(--tile);flex:none}
+.r div.m{flex:1;min-width:0}.r .m b{display:block;font-weight:600;line-height:1.25}.r .m small{color:var(--soft);font-size:14px}
+.r .st button{width:38px;height:42px}
+label{display:block;font-weight:600;font-size:15px;margin-top:14px}
+.f{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:16px;margin-top:6px;background:#fff}
+.f:focus{outline:0;border-color:var(--ink)}
+.f.bad{border-color:#C4231B}
+.er{color:#B01E17;font-size:14px;font-weight:500}
+#order .seg button{background:#F3F1F0;flex:1;padding:0 8px}#order .seg button[aria-pressed=true]{background:var(--ink)}
+#order .seg{flex-wrap:nowrap;margin-bottom:4px}
+.tt{display:flex;justify-content:space-between;font-size:20px;font-weight:700;margin-top:18px}
+.fin{text-align:center;padding:10px 0 20px}.fin h2{font-size:46px;margin:6px 0 10px}.fin p{color:var(--soft);max-width:36ch;margin:0 auto 20px}
+.fin .dm{width:150px;height:75px;border-radius:150px 150px 0 0;background:var(--orange);margin:30px auto 0;position:relative}
+.fin .dm::before{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:var(--orange);left:65px;top:-14px}
+.fin .dm::after{content:"";position:absolute;inset:auto -14px -10px;height:8px;border-radius:9px;background:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+@media(min-width:680px){.g{grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 18px}.big{grid-column:span 1}.big .ph{aspect-ratio:8/7}.lst{grid-template-columns:1fr 1fr}dialog{margin:auto;border-radius:28px}}
+@media(min-width:960px){
+ html{scroll-padding-top:90px}
+ .g{grid-template-columns:repeat(4,minmax(0,1fr))}.big{grid-column:span 2}.big .ph{aspect-ratio:16/8.2}.lst{grid-template-columns:repeat(3,1fr)}
+ .hin{display:grid;grid-template-columns:1fr 1.1fr;align-items:end;gap:20px}.txt{padding-bottom:70px;align-self:center}.stage{width:100%}
+ .bar .w{display:flex;align-items:center;gap:18px}.find{margin:0;flex:0 0 260px}.chips{flex:1}
+ .rail .c{flex-basis:260px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lid{display:none}html,.chips{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="look" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M6 3h3.5l1.5 5-2.2 1.6a12 12 0 0 0 5.6 5.6L16 13l5 1.5V18a3 3 0 0 1-3.2 3A16 16 0 0 1 3 6.2 3 3 0 0 1 6 3z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></symbol></defs></svg>
+<div class="demo" data-t="demo"></div>
+<header class="hero">
+  <div class="w nav"><img src="logo.png" alt="Al Muhajer Restaurant" width="76" height="58"><span class="sp"></span>
+    <button class="pill" id="lang" type="button"></button><a class="pill" href="tel:+971581815609"><svg><use href="#tel"/></svg><span data-t="call"></span></a></div>
+  <div class="w hin"><div class="txt"><h1 data-h="h1"></h1><p class="sub" data-t="sub"></p>
+    <div class="cta"><a class="btn" href="#menu" data-t="see"></a></div></div>
+  <div class="stage"><div class="dome"><img src="hero.jpg" alt="" width="1280" height="720"></div><div class="lid" aria-hidden="true"></div></div></div>
+</header>
+<div class="who"><div class="w"><h2 data-t="who"></h2><div class="seg" id="whoSeg"></div><div class="rail" id="rail"></div></div></div>
+<div class="bar" id="menu"><div class="w"><label class="find" style="font-weight:400"><svg><use href="#look"/></svg><input id="q" type="search" autocomplete="off"></label><nav class="chips" id="chips"></nav></div></div>
+<main class="w" id="list"></main>
+<p class="none" id="none" data-t="none" hidden></p>
+<footer><div class="w"><h2 data-t="visit"></h2><p id="ad"></p>
+<a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Al+Muhajer+Restaurant+Mandi+CEO+Building+DIP+1+Dubai"><svg><use href="#pin"/></svg><span data-t="dir"></span></a><a class="pill" href="tel:+971581815609"><svg><use href="#tel"/></svg><span dir="ltr">058 181 5609</span></a>
+<small data-t="foot"></small></div></footer>
+<button class="cart" id="cart" type="button"><i id="cn">0</i><span data-t="view"></span><b id="ct"></b></button>
+<dialog id="dish"></dialog>
+<dialog id="order"></dialog>
+<div class="sr" aria-live="polite" id="live"></div>
+<script>
+const R={"sub": "Slow-cooked mandi, stone-grilled madbhi, warm kunafa and fresh juices in DIP 1, Dubai.", "subAr": "مندي مطهو على مهل، ومظبي على الحجر، وكنافة ساخنة وعصائر طازجة في مجمع دبي للاستثمار ١.", "ad": "Shop No. 09, CEO Building, opposite Carrefour Market, DIP 1, Dubai", "adAr": "محل رقم ٩، مبنى CEO، مقابل كارفور ماركت، مجمع دبي للاستثمار ١", "menu": [{"id": "mandi", "en": "Chicken", "ar": "دجاج", "items": [{"id": "mandi0", "en": "Chicken Mandi", "ar": "مندي دجاج", "opts": [["", 26]], "desc": "Slow-cooked chicken on fragrant mandi rice", "img": "chicken-mandi"}, {"id": "mandi1", "en": "Chicken Madbhi", "ar": "مظبي دجاج", "opts": [["", 28]], "desc": "Chicken grilled on hot stones, served with rice", "img": "chicken-madbhi"}, {"id": "mandi2", "en": "Chicken Madfoon", "ar": "مدفون دجاج", "opts": [["", 28]], "desc": "Chicken buried and slow-cooked with spiced rice", "img": "chicken-madfoon"}, {"id": "mandi3", "en": "Al Faham Mandi", "ar": "الفحم مندي", "opts": [["", 29]], "desc": "Charcoal chicken on mandi rice", "img": "al-faham-mandi"}, {"id": "mandi4", "en": "Chicken Haneeth", "ar": "حنيذ دجاج", "opts": [["", 29]], "desc": "Tender oven-roasted haneeth chicken", "img": "chicken-haneeth"}, {"id": "mandi5", "en": "Mix Mandi Platter", "ar": "طبق مندي مشكل", "opts": [["", 99]], "desc": "Feeds 4 people · mixed meats on mandi rice", "img": "mix-mandi-platter"}, {"id": "grills7", "en": "Chicken Charcoal", "ar": "دجاج على الفحم", "opts": [["Half", 27], ["Full", 50]], "desc": "Whole chicken over charcoal", "img": "chicken-charcoal"}, {"id": "grills8", "en": "Chicken Pepper Charcoal", "ar": "دجاج على الفحم مع فلفل أسود", "opts": [["Half", 27], ["Full", 50]], "desc": "Charcoal chicken with black pepper", "img": "chicken-pepper-charcoal"}, {"id": "grills9", "en": "Chicken Green Chilly Charcoal", "ar": "دجاج على الفحم مع فلفل أخضر", "opts": [["Half", 27], ["Full", 50]], "desc": "Charcoal chicken with green chilli", "img": "chicken-green-chilly-charcoal"}, {"id": "grills10", "en": "Chicken Wings", "ar": "أجنحة الدجاج", "opts": [["", 18]], "desc": "Grilled chicken wings", "img": "chicken-wings"}]}, {"id": "quarter", "en": "Chicken Quarters", "ar": "ربع دجاج", "items": [{"id": "quarter0", "en": "Mandi Leg", "ar": "ربع مندي فخذ", "opts": [["", 16]], "desc": "Quarter chicken mandi · leg", "img": "mandi-leg"}, {"id": "quarter1", "en": "Mandi Chest", "ar": "ربع مندي صدر", "opts": [["", 18]], "desc": "Quarter chicken mandi · chest", "img": "mandi-chest"}, {"id": "quarter2", "en": "Al Faham Leg", "ar": "ربع فحم فخذ", "opts": [["", 17]], "desc": "Quarter charcoal chicken · leg", "img": "al-faham-leg"}, {"id": "quarter3", "en": "Al Faham Chest", "ar": "ربع فحم صدر", "opts": [["", 19]], "desc": "Quarter charcoal chicken · chest", "img": "al-faham-chest"}, {"id": "quarter4", "en": "Haneeth Leg", "ar": "ربع حنيذ فخذ", "opts": [["", 17]], "desc": "Quarter chicken haneeth · leg", "img": "haneeth-leg"}, {"id": "quarter5", "en": "Haneeth Chest", "ar": "ربع حنيذ صدر", "opts": [["", 19]], "desc": "Quarter chicken haneeth · chest", "img": "haneeth-chest"}, {"id": "quarter6", "en": "Madbhi Chest", "ar": "ربع مظبي صدر", "opts": [["", 19]], "desc": "Quarter chicken madbhi · chest", "img": "madbhi-chest"}, {"id": "quarter7", "en": "Madfoon Chest", "ar": "ربع مدفون صدر", "opts": [["", 19]], "desc": "Quarter chicken madfoon · chest", "img": "madfoon-chest"}, {"id": "quarter8", "en": "Madfoon Leg", "ar": "ربع مدفون فخذ", "opts": [["", 18]], "desc": "Quarter chicken madfoon · leg", "img": "madfoon-leg"}]}, {"id": "lamb", "en": "Lamb", "ar": "لحم", "items": [{"id": "lamb0", "en": "Lamb Mandi", "ar": "لحم مندي", "opts": [["", 52]], "desc": "Classic lamb mandi on smoked rice", "img": "lamb-mandi"}, {"id": "lamb1", "en": "Lamb Madbhi", "ar": "لحم مظبي", "opts": [["", 57]], "desc": "Stone-grilled lamb with rice", "img": "lamb-madbhi"}, {"id": "lamb2", "en": "Lamb Madfoon", "ar": "لحم مدفون", "opts": [["", 56]], "desc": "Slow-buried lamb, falling off the bone", "img": "lamb-madfoon"}, {"id": "lamb3", "en": "Lamb Haneeth Shoulder", "ar": "حنيذ كتف لحم", "opts": [["", 69]], "desc": "Whole roasted lamb shoulder", "img": "lamb-haneeth-shoulder"}, {"id": "lamb4", "en": "Lamb Haneeth Ribs", "ar": "حنيذ ضلوع لحم", "opts": [["", 69]], "desc": "Roasted lamb ribs haneeth style", "img": "lamb-haneeth-ribs"}, {"id": "lamb5", "en": "Lamb Shank", "ar": "لحم وصلة", "opts": [["", 33]], "desc": "Braised lamb shank with rice", "img": "lamb-shank"}]}, {"id": "goat", "en": "Whole Goat", "ar": "ذبائح", "items": [{"id": "goat0", "en": "Half Goat Mandi", "ar": "نص ذبيحة مندي", "opts": [["", 429]], "desc": "Feast for a group · order ahead", "img": "half-goat-mandi"}, {"id": "goat1", "en": "Half Goat Madbhi", "ar": "نص ذبيحة مظبي", "opts": [["", 449]], "desc": "Feast for a group · order ahead", "img": "half-goat-mandi"}, {"id": "goat2", "en": "Half Goat Madfoon", "ar": "نص ذبيحة مدفون", "opts": [["", 479]], "desc": "Feast for a group · order ahead", "img": "half-goat-mandi"}, {"id": "goat3", "en": "Full Goat Mandi", "ar": "ذبيحة كاملة مندي", "opts": [["", 799]], "desc": "Whole goat for big gatherings", "img": "full-goat-mandi"}, {"id": "goat4", "en": "Full Goat Madbhi", "ar": "ذبيحة كاملة مظبي", "opts": [["", 849]], "desc": "Whole goat for big gatherings", "img": "full-goat-mandi"}, {"id": "goat5", "en": "Full Goat Madfoon", "ar": "ذبيحة كاملة مدفون", "opts": [["", 899]], "desc": "Whole goat for big gatherings", "img": "full-goat-mandi"}]}, {"id": "beef", "en": "Beef", "ar": "لحم بقر", "items": [{"id": "goat6", "en": "Beef Mandi", "ar": "مندي لحم بقر", "opts": [["", 29]], "desc": "Beef special on mandi rice", "img": "beef-mandi"}, {"id": "goat7", "en": "Beef Haneeth", "ar": "لحم بقر حنيذ", "opts": [["", 33]], "desc": "Beef special, haneeth style", "img": "beef-haneeth"}, {"id": "goat8", "en": "Beef Madfoon", "ar": "مدفون لحم بقر", "opts": [["", 31]], "desc": "Beef special, madfoon style", "img": "beef-madfoon"}]}, {"id": "seafood", "en": "Fish", "ar": "سمك", "items": [{"id": "seafood0", "en": "Sheri Grilled", "ar": "شيري مشوي", "opts": [["", 38]], "desc": "Whole grilled sheri fish", "img": "sheri-grilled"}, {"id": "seafood1", "en": "Sea Bream Grilled", "ar": "سمك سبيريم مشوي", "opts": [["", 40]], "desc": "Whole grilled sea bream", "img": "sea-bream-grilled"}, {"id": "seafood3", "en": "Fish Fillet Grilled", "ar": "فيليه سمك مشوي", "opts": [["", 35]], "desc": "Grilled fish fillet", "img": "fish-fillet-grilled"}, {"id": "seafood4", "en": "Fish Fillet with Rice", "ar": "فيليه سمك مع رز", "opts": [["", 35]], "desc": "Grilled fish fillet served with rice", "img": "fish-fillet-with-rice"}, {"id": "seafood5", "en": "Sea Bream Grilled with Rice", "ar": "سمك سبيريم مشوي مع رز", "opts": [["", 40]], "desc": "Whole grilled sea bream with rice", "img": "sea-bream-grilled-with-rice"}, {"id": "seafood6", "en": "Sheri Grilled with Rice", "ar": "شيري مشوي مع رز", "opts": [["", 38]], "desc": "Whole grilled sheri fish with rice", "img": "sheri-grilled-with-rice"}]}, {"id": "grills", "en": "Mix Grills", "ar": "مشاوي مشكلة", "items": [{"id": "grills0", "en": "Meat Tikka", "ar": "لحم تكا", "opts": [["Plate · Bread", 33], ["Plate · Rice", 33], ["1 KG · Bread", 89], ["1 KG · Rice", 89]], "desc": "Charcoal-grilled marinated meat cubes", "img": "meat-tikka"}, {"id": "grills1", "en": "Meat Kabab", "ar": "كباب لحم", "opts": [["Plate · Bread", 33], ["Plate · Rice", 33], ["1 KG · Bread", 89], ["1 KG · Rice", 89]], "desc": "Minced meat kabab off the grill", "img": "meat-kabab"}, {"id": "grills2", "en": "Sheesh Tawook", "ar": "شيش طاووق", "opts": [["Plate · Bread", 29], ["Plate · Rice", 29], ["1 KG · Bread", 79], ["1 KG · Rice", 79]], "desc": "Garlic-marinated chicken skewers", "img": "sheesh-tawook"}, {"id": "grills3", "en": "Chicken Kabab", "ar": "دجاج كباب", "opts": [["Plate · Bread", 29], ["Plate · Rice", 29], ["1 KG · Bread", 79], ["1 KG · Rice", 79]], "desc": "Spiced minced chicken kabab", "img": "chicken-kabab"}, {"id": "grills4", "en": "Chicken Yoghurt Tikka", "ar": "تكا بالروب", "opts": [["Plate · Bread", 29], ["Plate · Rice", 29], ["1 KG · Bread", 79], ["1 KG · Rice", 79]], "desc": "Chicken tikka in yoghurt marinade", "img": "chicken-yoghurt-tikka"}, {"id": "grills5", "en": "Al Muhajer SP Mix Grill", "ar": "مشاوي مشكلة خاصة", "opts": [["Bread", 39], ["Rice", 39]], "desc": "House special mixed grill plate", "img": "al-muhajer-sp-mix-grill"}, {"id": "grills6", "en": "Mix Grill", "ar": "ميكس جريل", "opts": [["½ KG · Bread", 69], ["½ KG · Rice", 69], ["1 KG · Bread", 129], ["1 KG · Rice", 129]], "desc": "Big sharing platter of all our grills", "img": "mix-grill"}, {"id": "seafood2", "en": "Arayes", "ar": "عرايس", "opts": [["Chicken", 25], ["Meat", 30]], "desc": "Lebanese stuffed & grilled bread", "img": "arayes"}]}, {"id": "sandwich", "en": "Sandwiches", "ar": "ساندويتشات", "items": [{"id": "sandwich0", "en": "Meat Kabab Sandwich", "ar": "ساندويتش كباب لحم", "opts": [["", 15]], "desc": "", "img": "meat-kabab-sandwich"}, {"id": "sandwich1", "en": "Meat Tikka Sandwich", "ar": "ساندويتش تكا لحم", "opts": [["", 16]], "desc": "", "img": "meat-tikka-sandwich"}, {"id": "sandwich2", "en": "Sheesh Tawook Sandwich", "ar": "ساندويتش شيش طاووق", "opts": [["", 13]], "desc": "", "img": "sheesh-tawook-sandwich"}, {"id": "sandwich3", "en": "Chicken Kabab Sandwich", "ar": "ساندويتش كباب دجاج", "opts": [["", 13]], "desc": "", "img": "chicken-kabab-sandwich"}, {"id": "sandwich4", "en": "French Fries Sandwich", "ar": "ساندويتش بطاطس مقلية", "opts": [["", 12]], "desc": "", "img": "french-fries-sandwich"}]}, {"id": "salads", "en": "Special Salads", "ar": "سلطات خاصة", "items": [{"id": "salads0", "en": "Fatush Salad", "ar": "سلطة فتوش", "opts": [["", 12]], "desc": "", "img": "fatush-salad"}, {"id": "salads1", "en": "Arabic Salad", "ar": "سلطة عربية", "opts": [["", 10]], "desc": "", "img": "arabic-salad"}, {"id": "salads2", "en": "Roket Salad", "ar": "سلطة الجرجير", "opts": [["", 10]], "desc": "", "img": "roket-salad"}, {"id": "salads3", "en": "Yoghurt with Cucumber", "ar": "سلطة الزبادي مع الخيار", "opts": [["", 11]], "desc": "", "img": "yoghurt-with-cucumber"}]}, {"id": "addons", "en": "Add Ons", "ar": "إضافات", "items": [{"id": "addons0", "en": "Bread", "ar": "خبز", "opts": [["", 1.5]], "desc": "", "img": "bread"}, {"id": "addons1", "en": "Crispy Onions", "ar": "بصل مقرمش", "opts": [["", 1.5]], "desc": "", "img": "crispy-onions"}, {"id": "salads8", "en": "French Fries", "ar": "بطاطس مقلية", "opts": [["Small", 7], ["Large", 10]], "desc": "", "img": "french-fries"}, {"id": "salads9", "en": "Mandi Rice", "ar": "أرز مندي", "opts": [["Regular", 5], ["Large", 10]], "desc": "", "img": "mandi-rice"}, {"id": "salads7", "en": "Garlic Paste", "ar": "معجون الثوم", "opts": [["Regular", 1.5], ["Large", 5]], "desc": "", "img": "garlic-paste"}, {"id": "addons2", "en": "Green Chilly Sauce", "ar": "صلصة الفلفل الأخضر", "opts": [["", 2]], "desc": "", "img": "green-chilly-sauce"}, {"id": "addons3", "en": "Hot Sauce", "ar": "صلصة حارة", "opts": [["", 5]], "desc": "", "img": "hot-sauce"}, {"id": "salads12", "en": "Mixed Pickles", "ar": "مخلل مشكل", "opts": [["", 3]], "desc": "", "img": "mixed-pickles"}, {"id": "salads10", "en": "Soup", "ar": "شوربة", "opts": [["", 1.5]], "desc": "", "img": "soup"}, {"id": "salads11", "en": "Yoghurt", "ar": "زبادي", "opts": [["", 3]], "desc": "", "img": "yoghurt"}, {"id": "salads13", "en": "Tomato Sauce", "ar": "صلصة طماطم", "opts": [["", 1]], "desc": "", "img": "tomato-sauce"}, {"id": "salads4", "en": "Hummus", "ar": "حمص", "opts": [["Small", 5], ["Large", 10]], "desc": "", "img": "hummus"}, {"id": "salads5", "en": "Mutabbal", "ar": "متبل", "opts": [["Small", 5], ["Large", 10]], "desc": "", "img": "mutabbal"}, {"id": "salads6", "en": "Tahina", "ar": "طحينة", "opts": [["Small", 5], ["Large", 10]], "desc": "", "img": "tahina"}]}, {"id": "dessert", "en": "Kunafa", "ar": "كنافة", "items": [{"id": "dessert0", "en": "Kunafa Cheese", "ar": "كنافة بالجبنة", "opts": [["", 14]], "desc": "Warm, stretchy cheese kunafa", "img": "kunafa-cheese"}, {"id": "dessert1", "en": "Kunafa Cream", "ar": "كنافة بالكريمة", "opts": [["", 14]], "desc": "Silky cream-filled kunafa", "img": "kunafa-cream"}, {"id": "dessert2", "en": "Kunafa Pistachio", "ar": "كنافة بستاشيو", "opts": [["", 16]], "desc": "Topped with crushed pistachio", "img": "kunafa-pistachio"}]}, {"id": "juices", "en": "Juices", "ar": "عصائر", "items": [{"id": "juices0", "en": "Lemon Mint", "ar": "ليمون نعناع", "opts": [["", 10]], "desc": "", "img": "lemon-mint"}, {"id": "juices1", "en": "Lemon Juice", "ar": "عصير ليمون", "opts": [["", 10]], "desc": "", "img": "lemon-juice"}, {"id": "juices2", "en": "Mint Mojito", "ar": "موهيتو بالنعناع", "opts": [["", 10]], "desc": "", "img": "mint-mojito"}, {"id": "juices3", "en": "Orange", "ar": "برتقال", "opts": [["", 10]], "desc": "", "img": "orange"}, {"id": "juices4", "en": "Mango", "ar": "مانجو", "opts": [["", 10]], "desc": "", "img": "mango"}, {"id": "juices5", "en": "Avocado", "ar": "أفوكادو", "opts": [["", 12]], "desc": "", "img": "avocado"}, {"id": "juices6", "en": "Watermelon", "ar": "بطيخ", "opts": [["", 10]], "desc": "", "img": "watermelon"}, {"id": "juices7", "en": "Pineapple", "ar": "أناناس", "opts": [["", 10]], "desc": "", "img": "pineapple"}, {"id": "juices8", "en": "Apple Juice", "ar": "عصير تفاح", "opts": [["", 10]], "desc": "", "img": "apple-juice"}, {"id": "juices9", "en": "Banana", "ar": "موز", "opts": [["", 10]], "desc": "", "img": "banana"}, {"id": "juices10", "en": "Carrot Juice", "ar": "عصير الجزر", "opts": [["", 10]], "desc": "", "img": "carrot-juice"}]}, {"id": "drinks", "en": "Soft Drinks", "ar": "مشروبات غازية", "items": [{"id": "drinks0", "en": "7 Up Can", "ar": "سفن أب علبة", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks1", "en": "Dew Can", "ar": "ماونتن ديو علبة", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks2", "en": "Pepsi Can", "ar": "بيبسي علبة", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks3", "en": "Diet Pepsi", "ar": "بيبسي دايت", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks4", "en": "Mirinda", "ar": "ميرندا", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks5", "en": "Kinza Cola", "ar": "كينزا كولا", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks6", "en": "Kinza Citrus", "ar": "كينزا حمضيات", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks7", "en": "Kinza Diet", "ar": "كينزا دايت", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks8", "en": "Kinza Lemon", "ar": "كينزا ليمون", "opts": [["", 3]], "desc": "", "img": null}, {"id": "drinks9", "en": "Pepsi 1.5 Litre", "ar": "بيبسي 1.5 لتر", "opts": [["", 7]], "desc": "", "img": null}, {"id": "drinks10", "en": "Laban Up", "ar": "لبن أب", "opts": [["", 2]], "desc": "", "img": null}, {"id": "drinks11", "en": "Soda", "ar": "صودا", "opts": [["", 2]], "desc": "", "img": "soda"}, {"id": "drinks12", "en": "Small Water", "ar": "ماء صغير", "opts": [["", 2]], "desc": "", "img": null}]}], "who": {"solo": ["quarter0", "quarter3", "quarter4", "sandwich0", "grills2"], "share": ["mandi5", "grills6", "grills7", "lamb3", "seafood2"], "crowd": ["goat3", "goat0", "mandi5", "grills6"]}, "big": ["mandi0", "mandi5", "lamb0", "lamb3", "goat3", "goat6", "grills6", "dessert0", "seafood1"]};
+const T={en:{demo:"Demo page: orders are not sent to the restaurant",call:"Call",h1:"Mandi, madbhi <b>&amp;</b> grills <b>for the whole table</b>",sub:R.sub,see:"See the menu",who:"Who’s eating?",solo:"Just me",share:"Sharing",crowd:"Big gathering",find:"Find a dish",none:"No dish matches that. Try a shorter word.",visit:"Come and eat with us",dir:"Directions",foot:"Prices in AED",view:"View order",add:"Add",from:"from",your:"Your order",delivery:"Delivery",pickup:"Pickup",dine:"Dine-in",name:"Name",phone:"Phone",addr:"Delivery address",table:"Table number",note:"Notes (optional)",total:"Total",send:"Place demo order",eName:"Enter your name",ePhone:"Enter a UAE number, like 0501234567",eAddr:"Enter the building, flat and area",eTable:"Enter the number on your table",okh:"That’s how it works",okp:"This is a demo, so no order was sent. On the real site it would go straight to the kitchen.",again:"Back to the menu",close:"Close",less:"One less",more:"One more",opt:"Choose one"},
+ar:{demo:"صفحة تجريبية: الطلبات لا تصل إلى المطعم",call:"اتصال",h1:"مندي ومظبي ومشاوي <b>لكل السفرة</b>",sub:R.subAr,see:"شاهد القائمة",who:"كم شخص على السفرة؟",solo:"لي وحدي",share:"للمشاركة",crowd:"عزومة كبيرة",find:"ابحث عن طبق",none:"لا يوجد طبق بهذا الاسم. جرّب كلمة أقصر.",visit:"تفضلوا عندنا",dir:"الموقع",foot:"الأسعار بالدرهم",view:"عرض الطلب",add:"أضف",from:"من",your:"طلبك",delivery:"توصيل",pickup:"استلام",dine:"في المطعم",name:"الاسم",phone:"الهاتف",addr:"عنوان التوصيل",table:"رقم الطاولة",note:"ملاحظات (اختياري)",total:"المجموع",send:"إرسال طلب تجريبي",eName:"اكتب اسمك",ePhone:"اكتب رقماً إماراتياً مثل 0501234567",eAddr:"اكتب المبنى والشقة والمنطقة",eTable:"اكتب رقم طاولتك",okh:"هكذا يعمل الطلب",okp:"هذه صفحة تجريبية ولم يُرسل أي طلب. في الموقع الحقيقي يصل الطلب مباشرة إلى المطبخ.",again:"العودة إلى القائمة",close:"إغلاق",less:"أقل",more:"أكثر",opt:"اختر"}};
+const OA={Half:"نصف",Full:"كامل",Small:"صغير",Large:"كبير",Regular:"عادي",Chicken:"دجاج",Meat:"لحم",Bread:"مع خبز",Rice:"مع أرز",Plate:"صحن",KG:"كيلو"};
+let L="en";const $=s=>document.querySelector(s),t=k=>T[L][k],E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const I=(n)=>`<svg aria-hidden="true"><use href="#${n}"/></svg>`,IT={},C={};R.menu.forEach(c=>c.items.forEach(i=>IT[i.id]=i));
+const nm=i=>L=="ar"?i.ar||i.en:i.en,al=i=>L=="ar"?i.en:i.ar,on=o=>L=="ar"?o.replace(/[A-Za-z]+/g,w=>OA[w]||w):o,aed=n=>L=="ar"?n+" درهم":"AED "+n;
+const price=i=>{const p=i.opts.map(o=>o[1]),m=Math.min(...p);return (Math.max(...p)>m?t("from")+" ":"")+aed(m)};
+const qty=i=>Object.values(C).reduce((s,c)=>s+(c.i===i?c.q:0),0),sum=()=>Object.values(C).reduce((s,c)=>s+c.q*c.i.opts[c.o][1],0),cnt=()=>Object.values(C).reduce((s,c)=>s+c.q,0);
+const pl=i=>{const q=qty(i);return `<button type="button" class="pl${q?" n":""}" data-add="${i.id}" aria-label="${E(t("add")+" "+nm(i))}">${q||I("plus")}</button>`};
+const card=(i,b)=>i.img?`<article class="c${b?" big":""}" data-id="${i.id}"><div class="wrap"><button type="button" class="ph" data-open="${i.id}" aria-label="${E(nm(i))}"><img loading="lazy" decoding="async" width="640" height="560" src="photos/${i.img}.jpg" alt=""></button>${pl(i)}</div><button type="button" class="bd" data-open="${i.id}"><h3>${E(nm(i))}</h3>${b&&i.desc&&L=="en"?`<p class="ds">${E(i.desc)}</p>`:`<span class="alt" lang="${L=="ar"?"en":"ar"}">${E(al(i))}</span>`}<span class="pr">${price(i)}</span></button></article>`
+:`<article class="li" data-id="${i.id}"><button type="button" class="bd" data-open="${i.id}"><h3>${E(nm(i))}</h3><span class="pr">${price(i)}</span></button>${pl(i)}</article>`;
+let W="solo";
+function rail(){$("#whoSeg").innerHTML=["solo","share","crowd"].map(k=>`<button type="button" data-w="${k}" aria-pressed="${k==W}">${t(k)}</button>`).join("");$("#rail").innerHTML=R.who[W].map(x=>card(IT[x])).join("")}
+function draw(){const a=L=="ar";document.documentElement.lang=L;document.documentElement.dir=a?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));$("[data-h]").innerHTML=t("h1");$("#lang").textContent=a?"English":"عربي";$("#lang").lang=a?"en":"ar";$("#q").placeholder=t("find");$("#q").setAttribute("aria-label",t("find"));$("#ad").textContent=a?R.adAr:R.ad;
+ $("#chips").innerHTML=R.menu.map((c,n)=>`<a href="#s-${c.id}"${n?"":' class="on"'}>${E(a?c.ar:c.en)}</a>`).join("");
+ $("#list").innerHTML=R.menu.map(c=>{const p=c.items.filter(i=>i.img),l=c.items.filter(i=>!i.img);return `<section class="s" id="s-${c.id}"><div class="sh"><h2>${E(a?c.ar:c.en)}</h2><span class="o d" lang="${a?"en":"ar"}">${E(a?c.en:c.ar)}</span></div>${p.length?`<div class="g">${p.map((i,n)=>card(i,R.big.includes(i.id))).join("")}</div>`:""}${l.length?`<div class="lst">${l.map(i=>card(i)).join("")}</div>`:""}</section>`}).join("");
+ rail();cart();filt();spy()}
+function cart(){const n=cnt();$("#cn").textContent=n;$("#ct").textContent=aed(sum());$("#cart").classList.toggle("on",n>0);
+ document.querySelectorAll("[data-add]").forEach(b=>{const q=qty(IT[b.dataset.add]);b.classList.toggle("n",q>0);b.innerHTML=q||I("plus")})}
+function add(i,o,q){const k=i.id+"|"+o;C[k]=C[k]||{i,o,q:0};C[k].q+=q;if(C[k].q<1)delete C[k];cart();$("#live").textContent=nm(i)+", "+cnt()}
+let sp;function spy(){sp&&sp.disconnect();sp=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const k=$("#chips a.on"),a=$(`#chips a[href="#${e.target.id}"]`);if(a&&a!==k){k&&k.classList.remove("on");a.classList.add("on");const n=$("#chips"),x=a.getBoundingClientRect(),y=n.getBoundingClientRect();n.scrollBy({left:x.left+x.width/2-y.left-y.width/2})}}),{rootMargin:"-20% 0px -75%"});document.querySelectorAll("section.s").forEach(s=>sp.observe(s))}
+function filt(){const q=$("#q").value.trim().toLowerCase();let any=0;document.querySelectorAll("section.s").forEach(s=>{let v=0;s.querySelectorAll("[data-id]").forEach(c=>{const i=IT[c.dataset.id],h=!!q&&!(i.en+" "+i.ar).toLowerCase().includes(q);c.hidden=h;v+=!h});s.hidden=!v;any+=v});$("#none").hidden=!!any}
+$("#q").oninput=()=>{filt();if($("#q").value&&scrollY>$("#menu").offsetTop)$("#menu").nextElementSibling.scrollIntoView({block:"start",behavior:"auto"})};
+let S={};
+function dish(i,o=0,q=1){S={i,o,q};$("#dish").innerHTML=`${i.img?`<div class="im"><img src="photos/${i.img}.jpg" alt=""><button type="button" class="x" data-x aria-label="${t("close")}">${I("cross")}</button></div>`:`<div class="dh"><span></span><button type="button" class="x" data-x aria-label="${t("close")}">${I("cross")}</button></div>`}<div class="db"><h2>${E(nm(i))}</h2><p lang="${L=="ar"?"en":"ar"}" style="color:var(--deep);font-weight:600;margin-top:6px">${E(al(i))}</p>${i.desc&&L=="en"?`<p style="margin-top:8px;color:var(--soft)">${E(i.desc)}</p>`:""}${i.opts.length>1?`<div class="op" role="group" aria-label="${t("opt")}">${i.opts.map((x,n)=>`<button type="button" data-o="${n}" aria-pressed="${n==o}"><span>${E(on(x[0]))}</span><span>${aed(x[1])}</span></button>`).join("")}</div>`:""}</div><div class="df"><div class="st"><button type="button" data-q="-1" aria-label="${t("less")}">${I("minus")}</button><b>${q}</b><button type="button" data-q="1" aria-label="${t("more")}">${I("plus")}</button></div><button type="button" class="btn" data-ok>${t("add")} · ${aed(i.opts[o][1]*q)}</button></div>`;show($("#dish"))}
+const show=d=>{if(!d.open)d.showModal();document.body.classList.add("lock")};
+document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("close",()=>document.body.classList.remove("lock"));d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-x]"))d.close()})});
+$("#dish").addEventListener("click",e=>{const o=e.target.closest("[data-o]"),q=e.target.closest("[data-q]");if(o)dish(S.i,+o.dataset.o,S.q);else if(q)dish(S.i,S.o,Math.max(1,S.q+ +q.dataset.q));else if(e.target.closest("[data-ok]")){add(S.i,S.o,S.q);$("#dish").close()}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-add]"),o=e.target.closest("[data-open]"),w=e.target.closest("[data-w]");if(a){const i=IT[a.dataset.add];i.opts.length>1?dish(i):add(i,0,1)}else if(o)dish(IT[o.dataset.open]);else if(w){W=w.dataset.w;rail();$("#rail").scrollLeft=0}});
+let M="delivery",F={};
+function rows(){return Object.entries(C).map(([k,c])=>`<div class="r">${c.i.img?`<img src="photos/${c.i.img}.jpg" alt="">`:'<span class="np"></span>'}<div class="m"><b>${E(nm(c.i))}</b><small>${c.i.opts[c.o][0]?E(on(c.i.opts[c.o][0]))+" · ":""}${aed(c.i.opts[c.o][1]*c.q)}</small></div><div class="st"><button type="button" data-k="${k}" data-d="-1" aria-label="${t("less")}">${I("minus")}</button><b>${c.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="${t("more")}">${I("plus")}</button></div></div>`).join("")}
+const fld=(k,l,x="")=>`<label>${t(l)}<input class="f" id="f-${k}" value="${E(F[k]||"")}" ${x}></label><div class="er" id="e-${k}"></div>`;
+function order(){const d=$("#order"),y=d.querySelector(".db")?.scrollTop||0;d.innerHTML=`<div class="dh"><h2>${t("your")}</h2><button type="button" class="x" data-x aria-label="${t("close")}">${I("cross")}</button></div><div class="db">${rows()}<div class="seg">${["delivery","pickup","dine"].map(m=>`<button type="button" data-m="${m}" aria-pressed="${m==M}">${t(m)}</button>`).join("")}</div>${fld("name","name")}${fld("phone","phone",'inputmode="tel" dir="ltr"')}${M=="delivery"?fld("addr","addr"):M=="dine"?fld("table","table",'inputmode="numeric"'):""}<label>${t("note")}<textarea class="f" id="f-note" rows="2">${E(F.note||"")}</textarea></label><div class="tt"><span>${t("total")}</span><span>${aed(sum())}</span></div></div><div class="df"><button type="button" class="btn" data-send>${t("send")}</button></div>`;show(d);d.querySelector(".db").scrollTop=y}
+$("#cart").onclick=order;
+$("#order").addEventListener("input",e=>{if(e.target.id)F[e.target.id.slice(2)]=e.target.value});
+$("#order").addEventListener("click",e=>{const k=e.target.closest("[data-k]"),m=e.target.closest("[data-m]"),s=e.target.closest("[data-send]");
+ if(k){const c=C[k.dataset.k];add(c.i,c.o,+k.dataset.d);cnt()?order():$("#order").close()}else if(m){M=m.dataset.m;order()}
+ else if(s){const need=[["name","eName",v=>v],["phone","ePhone",v=>/^(0|\+?971|00971)\d{8,9}$/.test(v.replace(/[\s-]/g,""))],...(M=="delivery"?[["addr","eAddr",v=>v]]:M=="dine"?[["table","eTable",v=>v]]:[])];let bad;need.forEach(([f,m,ok])=>{const b=!ok((F[f]||"").trim());$("#e-"+f).textContent=b?t(m):"";$("#f-"+f).classList.toggle("bad",b);if(b&&!bad)bad=$("#f-"+f)});if(bad)return bad.focus();
+  Object.keys(C).forEach(x=>delete C[x]);F={};cart();$("#order").innerHTML=`<div class="db fin"><div class="dm"></div><h2 style="margin-top:30px">${t("okh")}</h2><p>${t("okp")}</p><button type="button" class="btn" data-x>${t("again")}</button></div>`}});
+$("#lang").onclick=()=>{L=L=="en"?"ar":"en";draw()};
+draw();
+</script>
+</body></html>
