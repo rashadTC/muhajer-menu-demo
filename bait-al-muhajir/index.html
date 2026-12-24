@@ -260,6 +260,12 @@ dialog::backdrop{animation:soft .3s}
 
 /* the lid keeps serving: dish on the tray, name, price and add underneath */
 .dome{display:block;width:100%;padding:0;touch-action:pan-y}
+/* a round table seen through the arch: two dishes on opposite halves, half a turn brings the other one up */
+.dome{isolation:isolate;position:relative;cursor:grab}
+.disc,.sl{position:absolute;inset:0;transform-origin:50% 100%}
+.disc{will-change:transform}
+.sl{left:-4%;width:108%;top:-6%;height:106%;overflow:hidden}
+.sl+.sl{transform:rotate(180deg)}
 .dome:focus-visible{outline-offset:-6px;outline-color:#fff}
 .stage{z-index:0}.lid{z-index:1}
 .tray{position:relative;z-index:2;width:min(720px,calc(100% - 8px));margin:0 auto;min-height:62px;background:var(--ink);color:#fff;border-radius:20px;display:flex;align-items:center;gap:12px;padding:8px 9px 8px 20px;box-shadow:0 10px 24px rgba(29,18,13,.28)}
@@ -310,7 +316,7 @@ dialog::backdrop{animation:soft .3s}
     <button class="pill" id="lang" type="button"></button><a class="pill nw" data-wa target="_blank" rel="noopener" aria-label="WhatsApp"><svg aria-hidden="true"><use href="#wa"/></svg></a><a class="pill" href="tel:+971566322986"><svg><use href="#tel"/></svg><span data-t="call"></span></a></div>
   <div class="w hin"><div class="txt"><h1 data-h="h1"></h1><p class="sub" data-t="sub"></p>
     <div class="cta"><a class="btn" href="#menu" data-t="see"></a></div></div>
-  <div class="serve"><div class="stage"><button type="button" class="dome" id="dome"><img alt="" width="640" height="480" fetchpriority="high"></button><svg class="steam" viewBox="0 0 680 300" aria-hidden="true"><path d="M230 260c-40-40 34-70 0-115s28-62 4-100"/><path d="M345 240c-42-40 36-74 0-120s30-60 4-100"/><path d="M465 265c-40-40 34-70 0-115s28-62 4-100"/></svg>
+  <div class="serve"><div class="stage"><button type="button" class="dome" id="dome"><span class="disc"><span class="sl"><img alt="" width="640" height="480" fetchpriority="high"></span><span class="sl"><img alt="" width="640" height="480"></span></span></button><svg class="steam" viewBox="0 0 680 300" aria-hidden="true"><path d="M230 260c-40-40 34-70 0-115s28-62 4-100"/><path d="M345 240c-42-40 36-74 0-120s30-60 4-100"/><path d="M465 265c-40-40 34-70 0-115s28-62 4-100"/></svg>
   <svg class="lid" viewBox="0 0 680 360" aria-hidden="true"><path d="M0 361V340A340 340 0 0 1 680 340V361Z" fill="#1D120D"/><path d="M470 52A300 300 0 0 1 618 232" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="7" stroke-linecap="round"/>
   <text class="wr w1" x="330" y="205" direction="rtl" lang="ar">أهلاً وسهلاً</text><text class="wr w2" x="330" y="282" id="lidt"></text>
   <rect x="322" y="-8" width="36" height="18" fill="#1D120D"/><circle cx="340" cy="-20" r="25" fill="#1D120D"/>
@@ -412,24 +418,30 @@ const D=R.now[NOW].map(x=>IT[x]);let di=0,run=!RM.matches,busy=0,tm;
 function tray(){const i=D[di],p=i.opts.map(o=>o[1]);$("#lidt").textContent=t(NOW)||T.en[NOW];
  $("#tray").innerHTML=`<button type="button" class="tx" data-tray><b>${E(nm(i).replace(/\s*\(.*\)/,""))}</b><small>${price(i)}${/order ahead/.test(i.desc)?" · "+t("ahead"):""}</small></button>${pl(i)}`;$("#dome").setAttribute("aria-label",nm(i));
  $("#dots").innerHTML=D.map((x,n)=>`<button type="button" data-dot="${n}" aria-label="${E(nm(x))}" aria-current="${n==di}"><i></i></button>`).join("")+(RM.matches?"":`<button type="button" data-run aria-label="${t(run?"pause":"play")}">${I(run?"pau":"ply")}</button>`)}
-function put(n){di=n;const m=$("#dome img");m.src=`img/${D[n].img}.webp`;$("#dome").style.background="#"+PC[D[n].img];const f=document.activeElement?.dataset?.dot;tray();if(f!=null)$(`#dots [data-dot="${n}"]`).focus({preventScroll:true})}
-const off={transform:"translate(62%,-105%) rotate(20deg)",opacity:0,visibility:"visible"},sit={transform:"none",opacity:1,visibility:"visible"};
-/* down with the lid, change the dish while it is covered, lift */
-async function serve(n){if(busy||n==di)return;busy=1;clearTimeout(tm);const im=new Image;im.src=`img/${D[n].img}.webp`;try{await im.decode()}catch(e){busy=0;return plan()}
- if(RM.matches){put(n);busy=0;return}
- const l=$(".lid");await l.animate([off,{...off,transform:"translate(48%,-84%) rotate(16deg)",opacity:1,offset:.22},sit],{duration:560,easing:"cubic-bezier(.3,.1,.2,1)",fill:"forwards"}).finished;
- put(n);$("#tray .tx").animate([{transform:"translateY(40%)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"cubic-bezier(.16,1,.3,1)"});
- const up=l.animate([sit,{...sit,offset:.22},{...sit,transform:"translateY(-3%) rotate(2deg)",offset:.38,easing:"cubic-bezier(.5,0,.3,1)"},off],{duration:1050,fill:"forwards"});
- $("#dome img").animate([{transform:"scale(1.12)",filter:"brightness(.55)"},{transform:"none",filter:"none"}],{duration:800,delay:380,easing:"cubic-bezier(.16,1,.3,1)",fill:"backwards"});
- await up.finished;l.getAnimations().forEach(a=>a.id!="css"&&a instanceof CSSAnimation==0&&a.cancel());busy=0;plan()}
-/* moves on by itself only while someone can see it and is not using it */
+let ang=0;const disc=$(".disc"),half=k=>disc.children[(((ang/180+k)%2)+2)%2|0];
+const fill=(h,n)=>{h.style.background="#"+PC[D[n].img];const m=h.firstChild,u=`img/${D[n].img}.webp`;if(m.getAttribute("src")!=u)m.src=u};
+/* name, price and dots */
+function put(n){di=n;const f=document.activeElement?.dataset?.dot;tray();if(f!=null)$(`#dots [data-dot="${n}"]`).focus({preventScroll:true})}
+/* turn from where the table is now (a swipe may have started it) to dish n, or back to rest */
+async function turn(n,dir,from=0){busy=1;clearTimeout(tm);const ms=from?520:1250,ez=from?"cubic-bezier(.16,1,.3,1)":"cubic-bezier(.62,0,.2,1)",to=dir*180;
+ const a=disc.animate([{transform:`rotate(${ang+from}deg)`},{transform:`rotate(${ang+to}deg)`}],{duration:ms,easing:ez,fill:"forwards"});
+ if(dir){const x=$("#tray .tx");await x.animate([{opacity:1},{opacity:0,transform:`translateX(${dir*14}px)`}],{duration:ms*.3,easing:"ease-in",fill:"forwards"}).finished;put(n);$("#tray .tx").animate([{opacity:0,transform:`translateX(${-dir*18}px)`},{opacity:1,transform:"none"}],{duration:ms*.45,easing:"cubic-bezier(.16,1,.3,1)"})}
+ await a.finished;ang+=to;disc.style.transform=`rotate(${ang}deg)`;a.cancel();busy=0;plan()}
+async function serve(n,dir){if(busy||n==di)return;busy=1;clearTimeout(tm);const im=new Image;im.src=`img/${D[n].img}.webp`;try{await im.decode()}catch(e){busy=0;return plan()}
+ if(RM.matches){fill(half(0),n);put(n);busy=0;return}
+ fill(half(1),n);turn(n,dir||((n>di)!=(L=="ar")?-1:1))}
 const clear=()=>{const o=$("#tray").getBoundingClientRect().bottom+14-$("#cart").offsetTop;if(o>0&&cnt())scrollBy({top:o,behavior:RM.matches?"auto":"smooth"})};
-function plan(ms=4200){clearTimeout(tm);if(run)tm=setTimeout(()=>{const s=$(".stage");if(document.hidden||s.classList.contains("off")||!s.classList.contains("play")||document.querySelector("dialog[open]")||$(".serve").matches(":focus-visible,:has(:focus-visible)")||(matchMedia("(hover:hover)").matches&&$("#tray").matches(":hover")))return plan(1200);serve((di+1)%D.length)},ms)}
-{let x0=null,sw=0;const g=$("#dome");g.addEventListener("pointerdown",e=>{x0=e.clientX;sw=0});g.addEventListener("pointerup",e=>{if(x0==null)return;const x=e.clientX-x0;x0=null;if(Math.abs(x)>36){sw=1;serve((di+((x<0)!=(L=="ar")?1:D.length-1))%D.length)}});g.addEventListener("dragstart",e=>e.preventDefault());g.addEventListener("pointercancel",()=>x0=null);
+function plan(ms=5000){clearTimeout(tm);if(run)tm=setTimeout(()=>{const s=$(".stage");if(document.hidden||s.classList.contains("off")||!s.classList.contains("play")||document.querySelector("dialog[open]")||$(".serve").matches(":focus-visible,:has(:focus-visible)")||(matchMedia("(hover:hover)").matches&&$("#tray").matches(":hover")))return plan(1200);serve((di+1)%D.length,L=="ar"?1:-1)},ms)}
+{let x0=null,sw=0,f=0,to=null,t0=0;const g=$("#dome"),wrap=n=>(n+D.length)%D.length;
+ g.addEventListener("pointerdown",e=>{sw=0;if(busy||RM.matches)return;x0=e.clientX;f=0;to=null;t0=e.timeStamp});
+ g.addEventListener("pointermove",e=>{if(x0==null||busy)return;const x=e.clientX-x0;if(!sw){if(Math.abs(x)<8)return;sw=1;clearTimeout(tm);g.setPointerCapture(e.pointerId)}
+  f=Math.max(-1,Math.min(1,x/g.offsetWidth));const n=wrap(di+((f<0)!=(L=="ar")?1:-1));if(n!=to){to=n;fill(half(1),n)}disc.style.transform=`rotate(${ang+f*180}deg)`});
+ const end=e=>{if(x0==null)return;x0=null;if(!sw)return;const go=e.type=="pointerup"&&(Math.abs(f)*g.offsetWidth>Math.min(80,g.offsetWidth*.25)||(Math.abs(f)>.06&&Math.abs(f)*g.offsetWidth/(e.timeStamp-t0)>.45));turn(to,go?Math.sign(f):0,f*180||.01)};
+ g.addEventListener("pointerup",end);g.addEventListener("pointercancel",end);g.addEventListener("dragstart",e=>e.preventDefault());
  g.addEventListener("click",()=>{if(!sw&&!busy)dish(D[di],g);sw=0});
  $("#tray").addEventListener("click",e=>{if(e.target.closest("[data-tray]"))dish(D[di],g)});
  $("#dots").addEventListener("click",e=>{const b=e.target.closest("[data-dot]");if(b)serve(+b.dataset.dot);else if(e.target.closest("[data-run]")){run=!run;tray();$("[data-run]").focus({preventScroll:true});run?plan(600):clearTimeout(tm)}})}
-const splash=()=>{put(0);const h=$("[data-h]");let n=0;(function f(e){[...e.childNodes].forEach(c=>{if(c.nodeType==1)return f(c);const w=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(x=>{if(!x.trim())return w.append(x);const q=document.createElement("span");q.className="wd";q.style.setProperty("--n",n++);q.textContent=x;w.append(q)});c.replaceWith(w)})})(h);
+const splash=()=>{fill(half(0),0);put(0);const h=$("[data-h]");let n=0;(function f(e){[...e.childNodes].forEach(c=>{if(c.nodeType==1)return f(c);const w=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(x=>{if(!x.trim())return w.append(x);const q=document.createElement("span");q.className="wd";q.style.setProperty("--n",n++);q.textContent=x;w.append(q)});c.replaceWith(w)})})(h);
  $(".hero .sub").classList.add("rise");$(".cta").classList.add("rise","b");const g=$(".stage"),go=()=>new IntersectionObserver(([e])=>{if(e.intersectionRatio>.45)g.classList.add("play");g.classList.toggle("off",!e.isIntersecting)},{threshold:[0,.5]}).observe(g);
  Promise.race([document.fonts.ready,new Promise(k=>setTimeout(k,900))]).then(go,go);plan(7000)};
 try{if(localStorage.menuLang=="ar")L="ar";JSON.parse(sessionStorage[KEY]||"[]").forEach(([id,o,q])=>{const i=IT[id];if(i&&i.opts[o]&&q>0)C[id+"|"+o]={i,o,q}})}catch(e){}
